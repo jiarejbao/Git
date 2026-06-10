@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Semantic theme tokens — light by default, dark via .dark
+   ============================================================ */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --text: #1f2328;
+  --text-muted: #6b7280;
+  --accent: #f05033; /* Git 橙 */
+  --accent-soft: rgba(240, 80, 51, 0.12);
+  --border: #e5e7eb;
+  --code-bg: #0d1117;
+  --code-text: #e6edf3;
+
+  /* Four Git zones — identical in light & dark for muscle memory */
+  --work: #3b82f6;
+  --stage: #f59e0b;
+  --repo: #10b981;
+  --remote: #8b5cf6;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #1c2230;
+  --text: #e6edf3;
+  --text-muted: #9198a1;
+  --accent: #ff6a4d;
+  --accent-soft: rgba(255, 106, 77, 0.16);
+  --border: #30363d;
+  --code-bg: #0d1117;
+  --code-text: #e6edf3;
+
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* Thin, theme-aware scrollbars */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+  background-clip: content-box;
+}
+
+@layer components {
+  .prose-zh {
+    @apply text-body text-text;
+  }
+  .prose-zh p {
+    @apply my-4 text-text;
+  }
+  .prose-zh ul {
+    @apply my-4 list-disc space-y-2 pl-6;
+  }
+  .prose-zh ol {
+    @apply my-4 list-decimal space-y-2 pl-6;
+  }
+  .prose-zh strong {
+    @apply font-semibold text-text;
+  }
+  .prose-zh a {
+    @apply text-accent underline decoration-accent underline-offset-2;
+  }
+  .prose-zh code:not(pre code) {
+    @apply rounded-md bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[0.85em] text-accent;
+  }
+
+  .card {
+    @apply rounded-card border border-border bg-surface shadow-card;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-[6px] px-2 py-0.5 text-[12px] font-medium;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center rounded-lg bg-accent px-3 py-1.5 text-[13px] font-semibold text-white transition-all hover:brightness-105 active:scale-[.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center rounded-lg border border-border bg-surface px-3 py-1.5 text-[13px] font-medium text-text transition-colors hover:bg-[var(--surface-2)];
+  }
+}
+
+/* Terminal blinking cursor */
+.term-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.05em;
+  margin-left: 1px;
+  transform: translateY(2px);
+  background: var(--code-text);
+  animation: blink 1s step-end infinite;
+}
